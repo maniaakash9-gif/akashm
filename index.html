@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="color-scheme" content="light only">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Akash Mani — UX Designer · AI people can understand, control and trust</title>
@@ -8,6 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..700;1,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* light only: this site has one theme, whatever the device or the viewer is set to */
+:root, :root[data-theme="dark"], :root[data-theme="light"] { color-scheme: light only; }
+
 /* ============================================================
    LEDGER — design language
    1 neutral ramp · 1 accent · 2 type families · 3 durations
@@ -33,12 +37,6 @@
   color-scheme: light; box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0E1011; --surface: #151718; --well: #1C1F21; --ink: #ECEDEA; --ink-2: #AEB3B0; --ink-3: #71777A;
-  --line: #262A2C; --line-strong: #3A3F42; --accent: #FF7A55; --accent-ink: #FFA98F; --accent-soft: #3A1F16; color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --bg: #0E1011; --surface: #151718; --well: #1C1F21; --ink: #ECEDEA; --ink-2: #AEB3B0; --ink-3: #71777A;
-  --line: #262A2C; --line-strong: #3A3F42; --accent: #FF7A55; --accent-ink: #FFA98F; --accent-soft: #3A1F16; color-scheme: dark; }
 
 html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 * { box-sizing: border-box; }
@@ -81,8 +79,7 @@ em { font-style: normal; color: var(--ink-3); }
 .well span { position: relative; }
 .well span small { display: block; margin-top: var(--s-1); color: var(--ink-3); opacity: .8; }
 .well::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); pointer-events: none; }
-:root[data-theme="dark"] .well::after { box-shadow: inset 0 0 0 1px rgba(255,255,255,.04); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .well::after { box-shadow: inset 0 0 0 1px rgba(255,255,255,.04); } }
+
 
 
 /* ===== AskSirion prototypes (live, from the design library) ===== */
@@ -131,8 +128,7 @@ html.lenis body {
 .net .nbig { font: 600 30px "Hanken Grotesk", sans-serif; fill: var(--ink); text-anchor: middle; transition: fill 400ms; }
 .net .nsub { font: 400 20px "Hanken Grotesk", sans-serif; fill: var(--ink-3); text-anchor: middle; }
 .net .nl.route .nbig { fill: #0F6E6B; }
-:root[data-theme="dark"] .net .nl.route .nbig { fill: #5FC5BF; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .net .nl.route .nbig { fill: #5FC5BF; } }
+
 .net.dim .ne.on { opacity: .07; transition: opacity 900ms ease; }
 .net.dim .nn.on { opacity: .22; transition: opacity 900ms ease, transform 500ms var(--ease-cine); }
 .net.dim .ne.on.fam { opacity: .5; }
@@ -150,8 +146,6 @@ html.lenis body {
 
 /* story blocks: eyebrow · bold statement · supporting text */
 :root { --teal-soft: linear-gradient(160deg, rgba(15,110,107,.055) 0%, rgba(15,110,107,.012) 100%); --teal-line: rgba(15,110,107,.09); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --teal-soft: linear-gradient(160deg, rgba(95,197,191,.08) 0%, rgba(95,197,191,.015) 100%); --teal-line: rgba(95,197,191,.12); } }
-:root[data-theme="dark"] { --teal-soft: linear-gradient(160deg, rgba(95,197,191,.08) 0%, rgba(95,197,191,.015) 100%); --teal-line: rgba(95,197,191,.12); }
 .page .story { text-align: center; }
 .page .eyebrow { display: flex; align-items: center; justify-content: center; gap: 8px; font: 500 12.5px/1.2 "Hanken Grotesk", system-ui, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); margin-bottom: var(--s-4); }
 .page .story__title { font: 600 var(--t-5)/1.35 "Hanken Grotesk", system-ui, sans-serif; letter-spacing: -0.008em; color: var(--ink); margin: 0 0 var(--s-3); }
@@ -182,15 +176,13 @@ html.lenis body {
 .hops .harc.gone { opacity: 0; }
 .hops .htrav { fill: var(--hop); opacity: 0; transition: opacity 300ms ease; } .hops .htrav.on { opacity: 1; }
 .page .hops { --hop: #0F7C78; }
-:root[data-theme="dark"] .page .hops { --hop: #5FC5BF; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .page .hops { --hop: #5FC5BF; } }
+
 @media (prefers-reduced-motion: reduce) { .hops * { transition: none !important; animation: none !important; } }
 
 
 /* case-study controls: glass close + sections menu that morphs into a card */
 :root { --teal: #0F7C78; }
-:root[data-theme="dark"] { --teal: #5FC5BF; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --teal: #5FC5BF; } }
+
 .cs-nav { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 18px); left: 20px; z-index: 45; width: 44px; height: 44px; opacity: 0; pointer-events: none; transition: opacity var(--d-2) var(--ease); }
 body.open .cs-nav { opacity: 1; pointer-events: auto; }
 .cs-btn { position: absolute; top: 0; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; color: var(--teal);
@@ -226,8 +218,7 @@ body.open .cs-nav { opacity: 1; pointer-events: auto; }
 
 /* aura: a faint, frosted teal and purple wash over the top of every page */
 :root { --aura-teal: 15, 124, 120; --aura-purple: 124, 92, 214; --aura-a: .10; }
-:root[data-theme="dark"] { --aura-teal: 95, 197, 191; --aura-purple: 150, 120, 235; --aura-a: .065; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --aura-teal: 95, 197, 191; --aura-purple: 150, 120, 235; --aura-a: .065; } }
+
 .aura { position: absolute; left: 0; right: 0; top: 0; height: 46vh; min-height: 320px; pointer-events: none; z-index: 0; overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%); }
 .aura i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0; transition: opacity 1600ms ease; transform: translate(0, 0) rotate(var(--r, 0deg)) scale(1); animation: auraDrift var(--t, 60s) ease-in-out var(--d, 0s) infinite alternate; will-change: transform; }
@@ -277,7 +268,6 @@ body > .aura { position: fixed; }
 .tr4__rows { margin-top: 10px; border-top: 1px solid var(--line); }
 .tr4__rows div { display: grid; grid-template-columns: 62px 1fr 44px; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 11.5px; }
 .tr4__rows div span:first-child, .tr4__rows div span:nth-child(2) { color: #0F6E6B; } .tr4__rows div span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
-:root[data-theme="dark"] .tr4__pill, :root[data-theme="dark"] .tr4__rows div span:first-child { color: #5FC5BF; background: transparent; }
 .page .shapes { width: min(1120px, calc(100vw - 2 * var(--gutter))); margin: var(--s-7) 0 0 50%; translate: -50% 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: var(--s-5); border-top: 1px solid var(--line); }
 .shapes__i { text-align: center; }
 .shapes__q { font-size: 14px; color: var(--ink); min-height: 2.8em; }
@@ -527,8 +517,7 @@ body > .aura { position: fixed; }
 }
 .av:hover .av__head { animation: avHello 1.4s ease-in-out 1; }
 @keyframes avHello { 0% { transform: rotate(0); } 25% { transform: rotate(-6deg) translateY(-1%); } 55% { transform: rotate(4deg); } 80% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
-:root[data-theme="dark"] .av { background: #0E0E0F; } :root[data-theme="dark"] .av img, :root[data-theme="dark"] .av__lid { filter: invert(.94); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .av { background: #0E0E0F; } :root:not([data-theme="light"]) .av img, :root:not([data-theme="light"]) .av__lid { filter: invert(.94); } }
+
 @media (prefers-reduced-motion: reduce) { .av__body, .av__head, .av__lid { animation: none; } }
 
 /* centred case-study header */
@@ -1157,8 +1146,7 @@ button.dmlt:hover .dmlt__go { text-decoration: underline; text-underline-offset:
 
 /* design goal: one per case study, bigger, semibold, green */
 :root { --goal: #1F7A52; }
-:root[data-theme="dark"] { --goal: #6CCB98; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --goal: #6CCB98; } }
+
 .page .dgoal { width: min(46rem, 100%); margin: var(--s-8) auto 0; text-align: center; font-weight: 700; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.22; letter-spacing: -.022em; color: var(--ink); text-wrap: balance; }
 .page .dgoal--gap { margin-top: var(--s-9, 120px); }
 .page .dgoal + .imagine { margin-top: var(--s-4); }
@@ -1596,8 +1584,6 @@ section.hero > h1 .hl { display: block; white-space: nowrap; }
 :root { --grain: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjg1IiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPSIwIDAgMCAwIC4zICAwIDAgMCAwIC4zICAwIDAgMCAwIC4zICAwIDAgMCAuMSAwIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI24pIiBvcGFjaXR5PSIuNSIvPjwvc3ZnPg=="); }
 body, .page { background-color: var(--bg); background-image: var(--grain); background-size: 180px 180px; }
 body::before { content: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body, :root:not([data-theme="light"]) .page { background-image: none; } }
-:root[data-theme="dark"] body, :root[data-theme="dark"] .page { background-image: none; }
 
 
 /* main case study opening: a white page and the product, then the camera pulls back */
@@ -2135,6 +2121,97 @@ body.open .nav .links a.is-on { color: var(--ink); background: var(--surface); b
 .entry--wip:hover .well { filter: blur(3px) saturate(.9); opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .entry--wip .well, .entry--wip .cap { transition: none; } }
 
+/* ===== explainability case study ===== */
+.exh__why { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 4px 10px 4px 4px; border: 1px solid transparent; border-radius: 999px; background: none; color: #4A5457 !important; font-size: 12.5px !important; cursor: pointer; transition: background .2s, border-color .2s; }
+.exh__why svg { width: 13px; height: 13px; } .exh__why:hover, .exh__why.on { background: #EEF5F4; border-color: #CFE2DF; color: #0F6E6B !important; }
+.exh__r { padding: 12px 2px; border-top: 1px solid #EEF1F0; font-size: 12.5px; } .exh__r:first-of-type { border-top: 0; }
+.exh__r b { display: block; font-weight: 600; color: #3A4447; margin-bottom: 3px; } .exh__r p { margin: 0; max-width: none; line-height: 1.5; color: #1D2426; }
+.exh__lnk { margin-top: 6px; padding: 0; border: 0; background: none; color: #0F6E6B !important; font-size: 12.5px !important; font-weight: 500; cursor: pointer; } .exh__lnk:hover { text-decoration: underline; }
+.exh__grp { border: 1px solid #E3E8E7; border-radius: 10px; padding: 8px 10px; display: grid; gap: 6px; background: #FAFBFB; }
+.exh__f { display: grid; grid-template-columns: 46px 1.2fr auto 1fr; gap: 8px; align-items: center; font-size: 12px; }
+.exh__f i { font-style: normal; font-size: 11px; color: #6B7679; } .exh__f i.or, .exh__f i.and { justify-self: start; padding: 1px 6px; border-radius: 5px; font-weight: 600; }
+.exh__f i.or { background: #ECEEFB; color: #4B4FB5; } .exh__f i.and { background: #E7F2F0; color: #0F6E6B; }
+.exh__f span { padding: 5px 8px; border: 1px solid #DCE2E1; border-radius: 6px; background: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .exh__f em { font-style: normal; color: #6B7679; }
+.exh__f--and { margin-top: 8px; padding: 0 10px; }
+/* the query became invisible */
+.page .exq { width: min(920px, calc(100vw - 2 * var(--gutter))); margin: var(--s-6) 0 0 50%; translate: -50% 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); text-align: left; }
+.exq__c { padding: 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+.exq__k { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); margin-bottom: 12px; }
+.exq__c--now .exq__k { color: var(--teal); }
+.exq__row { display: grid; grid-template-columns: 1.2fr auto 1fr; gap: 8px; align-items: center; margin-bottom: 6px; font: 400 12.5px/1.4 Inter, system-ui, sans-serif; }
+.exq__row span { padding: 6px 9px; border-radius: 7px; border: 1px solid #DCE2E1; background: #fff; color: #1D2426; } .exq__row em { font-style: normal; color: #6B7679; }
+.exq__c p { margin: 10px 0 0; max-width: none; font-size: var(--t-2); color: var(--ink-2); }
+.exq__say { width: fit-content; padding: 10px 13px; border-radius: 12px; background: #F1F3F3; font: 400 13.5px/1.5 Inter, system-ui, sans-serif; color: #1D2426; }
+.exq__btn { margin-top: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--teal) 40%, var(--line)); background: none; color: var(--teal); font: inherit; font-size: var(--t-2); font-weight: 500; cursor: pointer; }
+.exq__btn:hover { background: color-mix(in srgb, var(--teal) 7%, transparent); }
+.exq__did { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; } .exq__did li { margin: 0; max-width: none; font-size: var(--t-2); color: var(--ink-2); padding-left: 14px; position: relative; animation: ktIn .4s cubic-bezier(.16,1,.3,1) both; }
+.exq__did li:nth-child(2) { animation-delay: .12s; } .exq__did li:nth-child(3) { animation-delay: .24s; }
+.exq__did li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 1.5px; background: var(--teal); } .exq__did b { color: var(--ink); font-weight: 600; }
+.exq__did[hidden] { display: none; }
+/* options */
+.page .exo { width: min(1080px, calc(100vw - 2 * var(--gutter))); margin: var(--s-6) 0 0 50%; translate: -50% 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); text-align: left; }
+.exo__ui.wf { position: relative; min-height: 150px; padding: 12px; border-radius: 14px; background: #FBFBFA; border: 1.5px dashed #C9CFCF; font: 400 11.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: #6B7579; margin-bottom: 12px; }
+.exo__c--on .exo__ui.wf { border-color: var(--teal); border-style: solid; }
+.exo__blk { margin: 8px 0; padding: 6px 8px; border: 1.5px solid #C9CFCF; border-radius: 8px; background: #fff; display: grid; gap: 3px; } .exo__blk span { color: #8A9497; }
+.exo__chips { margin: 8px 0; display: flex; flex-wrap: wrap; gap: 4px; } .exo__chips i { width: 44px; height: 14px; border-radius: 999px; border: 1.5px solid #C9CFCF; background: #fff; }
+.exo__cards { margin: 8px 0; display: flex; gap: 5px; } .exo__cards i { font-style: normal; padding: 5px 6px; border: 1.5px solid #C9CFCF; border-radius: 7px; background: #fff; font-size: 10.5px; }
+.exo__line { margin: 8px 0; color: var(--teal); }
+.exo__c > b { display: block; font-size: var(--t-3); font-weight: 600; color: var(--ink); margin-bottom: 3px; } .exo__c > p { margin: 0; max-width: none; font-size: var(--t-2); color: var(--ink-2); line-height: 1.5; }
+.exo__v { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--ink-3); } .exo__c--on .exo__v { color: var(--teal); font-weight: 600; }
+/* template + wording */
+.page .ext { width: min(940px, calc(100vw - 2 * var(--gutter))); margin: var(--s-6) 0 0 50%; translate: -50% 0; display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: var(--s-5); text-align: left; align-items: start; }
+.ext__steps, .ext__tpl { padding: 18px; border-radius: 16px; background: #fff; border: 1px solid #E3E9E8; box-shadow: 0 24px 50px -40px rgba(15,40,50,.4); font: 400 13px/1.5 Inter, system-ui, sans-serif; color: #1D2426; }
+.ext__pill { display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px 3px 3px; border-radius: 999px; background: #F1F3F3; font-size: 12.5px; }
+.ext__steps ol { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: es; }
+.ext__steps li { position: relative; margin: 0; max-width: none; padding-left: 26px; counter-increment: es; }
+.ext__steps li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 50%; background: #E7F2F0; color: #0F6E6B; font-size: 10px; display: grid; place-items: center; }
+.ext__steps li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 21px; width: 1px; height: 12px; background: #D5DEDC; }
+.ext__tpl { display: grid; gap: 0; padding: 4px 18px; } .ext__tpl > div { padding: 12px 0; border-top: 1px solid #EEF1F0; } .ext__tpl > div:first-child { border-top: 0; }
+.ext__tpl span { display: block; font-size: 11.5px; font-weight: 600; color: #0F6E6B; margin-bottom: 2px; } .ext__tpl p { margin: 0; max-width: none; line-height: 1.5; }
+.page .exw { width: min(940px, calc(100vw - 2 * var(--gutter))); margin: var(--s-4) 0 0 50%; translate: -50% 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; text-align: left; font-size: var(--t-2); align-items: stretch; }
+.exw__q { padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 4%, transparent); color: var(--ink-2); font-style: italic; }
+.exw__opt { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.exw__opt span { margin-right: 8px; font-weight: 700; } .exw__opt em { display: block; margin-top: 3px; font-style: normal; font-size: 12px; color: var(--ink-3); }
+.exw__opt--no span { color: #C2412D; } .exw__opt--yes { border-color: color-mix(in srgb, var(--teal) 45%, var(--line)); } .exw__opt--yes span { color: var(--teal); }
+/* the trace */
+.page .exr { width: min(940px, calc(100vw - 2 * var(--gutter))); margin: var(--s-6) 0 0 50%; translate: -50% 0; display: grid; grid-template-columns: 150px 1fr; gap: var(--s-5); text-align: left; align-items: start; }
+.exr__side { display: grid; gap: 8px; padding-top: 14px; } .exr__side span { display: flex; align-items: center; gap: 8px; font-size: var(--t-2); color: var(--ink-3); transition: color .3s; }
+.exr__side b { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); transition: all .3s; }
+.exr__side span.on { color: var(--ink); font-weight: 600; } .exr__side span.on b { background: var(--teal); border-color: var(--teal); color: #fff; }
+.exr__ui { padding: 10px 14px 12px; border-radius: 16px; background: #fff; border: 1px solid #E3E9E8; box-shadow: 0 24px 50px -40px rgba(15,40,50,.4); font: 400 13px/1.5 Inter, system-ui, sans-serif; color: #1D2426; }
+.exr__ui button { font: inherit; color: inherit; }
+.exr__head { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 4px; border: 0; background: none; cursor: pointer; text-align: left; }
+.exr__head > svg { width: 15px; height: 15px; color: #6B7679; transition: transform .3s; } .exr__head[aria-expanded="false"] > svg { transform: rotate(-90deg); }
+.exr__title { flex: 1; font-weight: 500; } .exr__title.live { background: linear-gradient(90deg, #4B4FB5 0%, #9FA2EA 45%, #4B4FB5 90%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: exShim 2.2s linear infinite; }
+@keyframes exShim { to { background-position: -200% 0; } }
+.exr__meta { font-size: 12px; color: #6B7679; white-space: nowrap; }
+.exr__tasks { margin-left: 11px; padding-left: 16px; border-left: 1px solid #E3E8E7; display: grid; gap: 2px; }
+.exr__tasks[hidden] { display: none; }
+.exr__t { opacity: .45; transition: opacity .4s; } .exr__t.live, .exr__t.fin { opacity: 1; }
+.exr__th { display: grid; grid-template-columns: 16px 1fr auto auto; gap: 10px; align-items: center; width: 100%; padding: 7px 4px; border: 0; background: none; cursor: pointer; text-align: left; border-radius: 8px; }
+.exr__th:hover { background: #F6F8F8; } .exr__th b { font-weight: 500; } .exr__th i { font-style: normal; font-size: 11px; color: #6B7679; padding: 1px 7px; border-radius: 999px; background: #F1F3F3; } .exr__th em { font-style: normal; font-size: 11.5px; color: #8A9497; }
+.exr__sum { margin: 0 0 4px 30px; max-width: none; font-size: 12.5px; color: #4A5457; display: none; } .exr__t.fin .exr__sum, .exr__t.live .exr__sum { display: block; }
+.exr__l3 { margin: 4px 0 8px 30px; padding: 8px 10px; border-radius: 8px; background: #F7F8F8; display: none; flex-wrap: wrap; gap: 6px; font-size: 12px; } .exr__t.open .exr__l3 { display: flex; animation: ktIn .35s cubic-bezier(.16,1,.3,1) both; }
+.exr__tool { flex-basis: 100%; color: #4A5457; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; } .exr__ev { padding: 2px 8px; border-radius: 6px; background: #fff; border: 1px solid #DCE2E1; color: #145F5A; }
+.exr__bar { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding-top: 10px; border-top: 1px solid #EEF1F0; font-size: 12px; color: #6B7679; }
+.exr__play { padding: 5px 12px; border-radius: 999px; border: 1px solid #D5DADA; background: #fff; font-weight: 500; cursor: pointer; } .exr__play:hover { border-color: #0F7C78; }
+.exr__dot { position: relative; display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #C5CCCB; background: #fff; }
+.exr__dot[data-st="running"] { border-color: #D9DBF7; border-top-color: #4B4FB5; animation: tlSpin 1.2s linear infinite; }
+.exr__dot[data-st="done"] { border-color: #AEB7B5; background: #AEB7B5; } .exr__dot[data-st="done"]::after { content: ""; position: absolute; left: 3.5px; top: 1.2px; width: 3px; height: 6px; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.exr__dot[data-st="warning"] { border-color: #E0A017; background: #F5B92E; } .exr__dot[data-st="warning"]::after { content: "!"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 9px/1 Inter, sans-serif; color: #fff; }
+.exr__dot[data-st="error"] { border-color: #D43B40; background: #E5484D; } .exr__dot[data-st="error"]::after { content: "×"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 10px/1 Inter, sans-serif; color: #fff; }
+.exr__dot[data-st="input"] { border-color: #7C5CE0; background: #fff; } .exr__dot[data-st="input"]::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 9px/1 Inter, sans-serif; color: #7C5CE0; }
+.exr__dot[data-st="skipped"] { border-style: dashed; } .exr__dot[data-st="stopped"] { border-radius: 3px; border-color: #8A9497; background: #8A9497; }
+.page .exs { width: min(940px, calc(100vw - 2 * var(--gutter))); margin: var(--s-4) 0 0 50%; translate: -50% 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: var(--t-2); color: var(--ink-2); }
+.exs span { display: inline-flex; align-items: center; gap: 7px; }
+.page .exd { width: min(940px, calc(100vw - 2 * var(--gutter))); margin: var(--s-6) 0 0 50%; translate: -50% 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); text-align: left; }
+.exd__c { padding: 16px; border-radius: 14px; background: #fff; border: 1px solid #E3E9E8; font: 400 13px/1.5 Inter, system-ui, sans-serif; color: #1D2426; display: flex; flex-direction: column; }
+.exd__k { font-size: 11.5px; font-weight: 600; color: #6B7679; margin-bottom: 6px; } .exd__c b { font-weight: 600; } .exd__c p { margin: 3px 0 12px; max-width: none; color: #4A5457; font-size: 12.5px; }
+.exd__a { margin-top: auto; display: flex; gap: 8px; align-items: center; font-size: 12.5px; } .exd__a u { text-decoration: none; color: #4A5457; padding: 4px 8px; }
+.exd__a i { font-style: normal; padding: 4px 10px; border-radius: 7px; background: #F1F3F3; color: #4A5457; } .exd__a i.go { background: #0F6E6B; color: #fff; } .exd__a i.go--2 { background: #fff; color: #0F6E6B; outline: 1.5px solid #0F6E6B; outline-offset: -1.5px; }
+@media (max-width: 900px) { .page .exq, .page .ext, .page .exw, .page .exd, .page .exr { grid-template-columns: 1fr; } .page .exo { grid-template-columns: 1fr 1fr; } .exr__side { grid-auto-flow: column; padding-top: 0; } }
+@media (prefers-reduced-motion: reduce) { .exr__title.live, .exr__dot[data-st="running"] { animation: none; } }
+
 /* bottom haze: a soft fade of the page into itself at the screen edge */
 .haze { position: fixed; left: 0; right: 0; bottom: 0; height: calc(150px + env(safe-area-inset-bottom, 0px)); pointer-events: none; z-index: 30;
   background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 0%, transparent) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 60%, var(--bg) 100%);
@@ -2324,17 +2401,17 @@ body.open .page.on { display: block; } body.open { overflow: hidden; }
   <div class="aq aq--sm"><div class="aq__h"><b>Which field should I search for ‘banking sector’?</b><i class="aq__x">✕</i></div><div class="aq__c"><div class="aq__o on"><span class="aq__n">1</span><span class="aq__t"><b>Industry Name</b><small>Eg: Banking, Finance</small></span><i class="aq__go"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></i></div><div class="aq__o"><span class="aq__n">2</span><span class="aq__t"><b>Sub-Industry Name</b><small>Eg: Retail Banking, Investment Banking</small></span></div></div></div></div></div>
         <div class="cap"><div><h3>When a question has multiple right answers</h3><p>Designing a better way for AI to clarify ambiguous questions without losing the truth.</p></div></div>
       </button>
+      <button class="entry" data-page="reasoning" data-reveal>
+        <div class="well tile tile--d" aria-hidden="true"><div class="art "><div class="art__row"><span class="art__orb"></span><span class="art__tag">Findings</span><span class="art__t">Checked the payment terms</span></div>
+  <div class="run"><div class="run__n done"><i></i>Read SOW §4.2</div><div class="run__n done"><i></i>Check for superseding terms</div><div class="run__n done"><i></i>Apply precedence</div>
+  <div class="run__think"><b>Analysis</b>Amendment No. 1 §2 supersedes the SOW: payment moved from Net 30 to <b>Net 45</b> from 1 Jan 2025.</div></div></div></div>
+        <div class="cap"><div><h3>Making AI understandable, not just intelligent</h3><p>Helping users see what the AI is doing, understand why, and stay in control of the experience.</p></div></div>
+      </button>
     </div>
 
     <div class="next-sec">
       <span class="k next-sec__k" data-reveal><span class="mark">●</span> Work in progress</span>
       <div class="work-grid">
-      <div class="entry entry--wip" data-reveal data-wip aria-disabled="true">
-        <div class="well tile tile--d" aria-hidden="true"><div class="art "><div class="art__row"><span class="art__orb"></span><span class="art__tag">Findings</span><span class="art__t">Checked the payment terms</span></div>
-  <div class="run"><div class="run__n done"><i></i>Read SOW §4.2</div><div class="run__n done"><i></i>Check for superseding terms</div><div class="run__n done"><i></i>Apply precedence</div>
-  <div class="run__think"><b>Analysis</b>Amendment No. 1 §2 supersedes the SOW: payment moved from Net 30 to <b>Net 45</b> from 1 Jan 2025.</div></div></div></div>
-        <div class="cap"><div><h3>Making AI understandable, not just intelligent</h3><p>Helping users see what the AI is doing, understand why, and stay in control of the experience.</p></div></div>
-      </div>
       <div class="entry entry--wip" data-reveal data-wip aria-disabled="true">
         <div class="well tile tile--g" aria-hidden="true"><div class="art "><div class="art__row"><span class="art__orb"></span><span class="art__tag">Intent</span><span class="art__t">Understood the request</span></div>
   <div class="plan"><b>Draft plan</b><div class="plan__i on"><i></i>Read the standard Mutual NDA template</div><div class="plan__i on"><i></i>Pull TechServ Inc’s entity details</div><div class="plan__i"><i></i>Evaluate clause fit against the playbook</div><div class="plan__i"><i></i>Write the draft on a new document</div>
@@ -3728,16 +3805,191 @@ document.querySelectorAll('.fi').forEach(e=>o.observe(e));
   </div>
 </section>
 
-<section class="page" data-aura id="p-reasoning" aria-label="Reasoning steps">
+<section class="page" data-aura id="p-reasoning" aria-label="Making AI understandable, not just intelligent">
   <div class="inner">
-    <div class="k">Shipped · pattern: Stream of thought <span class="todo">placeholder text</span></div>
-    <h2>Making AI understandable, not just intelligent</h2>
-    <p class="lede">"3 Steps" sits above every answer. Open it and you see what the system understood, where it looked, and how it compiled the result. Testers said this was what made them trust the answer.</p>
-    <div class="strip"><div><span>Role</span>Product designer</div><div><span>Status</span>Shipped</div></div>
-    <div class="well shot hero-mock"><span>Expanded reasoning steps<small>Export: a frame with "3 Steps" open</small></span></div>
-    <h3>How the steps were defined for a CLM platform</h3>
-    <p><span class="todo">to write</span> What a "step" is in contract search (understand the question, map fields, search clauses, compile), why three and not ten, what is hidden by default, and what happens when a step fails.</p>
-    <div class="more"><button data-page="spine">Back to the spine</button></div>
+    <div class="k hd-c">AskSirion · Explainability</div>
+    <h2 class="hd-c">Making AI understandable, not just intelligent</h2>
+    <p class="lede hd-c" style="max-width:none">When people stopped building filters and started asking, the query disappeared. I designed how AskSirion shows what it understood, and later, how it shows its work.</p>
+    <div class="strip"><div><span>Role</span>UX Designer</div><div><span>With</span>PM, AskSirion’s backend engineer</div><div><span>When</span>2024 to 2026</div><div><span>Status</span>In production; the reasoning framework is rolling out</div></div>
+
+    <!-- hero: one answer, explained on demand -->
+    <div class="tlx" id="exHero">
+      <div class="tlx__top"><svg class="tlx__i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/></svg><span class="tlx__brand"><span class="kt__logo"></span><b>sirion</b></span><span class="tlx__sp"></span><span class="tlx__askb"><i></i>AskSirion</span><span class="tlx__av">AS</span></div>
+      <div class="tlx__body">
+        <div class="tlx__chat">
+          <div class="tlx__ch"><span class="tlx__askp"><i></i>AskSirion</span></div>
+          <div class="tlx__thread" data-lenis-prevent>
+            <div class="tlx__u">List all active contracts with Northwind with COLA clause</div>
+            <button class="exh__why" id="exWhy"><span class="tlx__orb"></span>Understand this response<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6 4 4-4 4"/></svg></button>
+            <p>A total of <span class="ax__count">116 contracts</span> are active with Northwind that include a Cost of Living Adjustment (COLA) clause.</p>
+            <p>Here are some additional insights:</p>
+            <ul class="tlx__ul"><li>The IT Services Agreement signed in August 2023 has the highest contract value.</li><li>5 of these contracts expire next quarter, an opening to renegotiate terms.</li></ul>
+          </div>
+          <div class="tlx__foot"><div class="tlx__comp"><span>Ask Follow-Up</span><span class="tlx__send"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5v-11M5.5 9 10 4.5 14.5 9"/></svg></span></div><p class="tlx__disc">AI can make mistakes. Consider checking important information.</p></div>
+        </div>
+        <div class="tlx__canvas">
+          <div class="tlx__panel" data-exv="list">
+            <div class="tlx__ph"><div><b>Contracts</b></div></div>
+            <div class="tlx__box">
+              <div class="tlx__g tlx__gh ax__lr"><span>ID</span><span>Title</span><span>Counterparty</span><span>COLA</span></div>
+              <div class="tlx__g ax__lr"><span><a>CO04107</a></span><span><a>Contract MSA</a></span><span>Northwind</span><span>The compensation payable under…</span></div>
+              <div class="tlx__g ax__lr"><span><a>CO04106</a></span><span><a>Business Contract</a></span><span>Northwind</span><span>An annual cost-of-living adjustment…</span></div>
+              <div class="tlx__g ax__lr"><span><a>CO04105</a></span><span><a>Letter of Intent</a></span><span>Northwind</span><span>If the Consumer Price Index (CPI)…</span></div>
+              <div class="tlx__g ax__lr"><span><a>CO04104</a></span><span><a>Release of Liability Form</a></span><span>Northwind</span><span>Cost of living adjustments shall…</span></div>
+              <div class="tlx__g ax__lr"><span><a>CO04103</a></span><span><a>Licensing Agreement</a></span><span>Northwind</span><span>The cost-of-living adjustment will…</span></div>
+              <div class="tlx__g ax__lr"><span><a>CO04102</a></span><span><a>Hold Harmless Agreement</a></span><span>Northwind</span><span>In the event of a partial contract…</span></div>
+              <div class="tlx__g ax__lr"><span><a>CO04101</a></span><span><a>Business Purchase Agreement</a></span><span>Northwind</span><span>Cost-of-living adjustments will be…</span></div>
+              <div class="ax__tot">Total Record Count: 116</div>
+            </div>
+          </div>
+          <div class="tlx__panel" data-exv="why" hidden>
+            <div class="tlx__ph"><button class="tlx__back" data-exgo="list" aria-label="Back to the list"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 10h-11M9 5.5 4.5 10 9 14.5"/></svg></button><div><b>Reasoning</b></div></div>
+            <div class="exh__r"><b>Northwind</b><p>Found in Counterparty, Contracting Party and three client-description fields.</p><button class="exh__lnk" data-exgo="logic">See the exact filters →</button></div>
+            <div class="exh__r"><b>Active</b><p>Searched for all “Active” contracts in the system.</p></div>
+            <div class="exh__r"><b>COLA</b><p>Searched by keyword, including related phrases such as “cost of living index” and “indexation”.</p></div>
+          </div>
+          <div class="tlx__panel" data-exv="logic" hidden>
+            <div class="tlx__ph"><button class="tlx__back" data-exgo="why" aria-label="Back to the reasoning"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 10h-11M9 5.5 4.5 10 9 14.5"/></svg></button><div><b>Advanced Filters</b></div></div>
+            <div class="exh__grp">
+              <div class="exh__f"><i>Where</i><span>Contracting Party</span><em>contains</em><span>Northwind</span></div>
+              <div class="exh__f"><i class="or">OR</i><span>Counterparty</span><em>contains</em><span>Northwind</span></div>
+              <div class="exh__f"><i class="or">OR</i><span>Buying Group</span><em>contains</em><span>Northwind</span></div>
+              <div class="exh__f"><i class="or">OR</i><span>Domestic Client</span><em>contains</em><span>Northwind</span></div>
+              <div class="exh__f"><i class="or">OR</i><span>Global Client</span><em>contains</em><span>Northwind</span></div>
+            </div>
+            <div class="exh__f exh__f--and"><i class="and">AND</i><span>Status</span><em>is</em><span>Active</span></div>
+            <div class="exh__f exh__f--and"><i class="and">AND</i><span>COLA</span><em>is not empty</em></div>
+          </div>
+        </div>
+      </div>
+      <div class="kt__tip"><span id="exTip">Try it: click “Understand this response”.</span></div>
+    </div>
+    <p class="gd__foot hero-note">A recreation of the shipped behaviour. The answer leads; the explanation waits one click away, down to the exact filters.</p>
+
+    <!-- the problem -->
+    <div class="eyebrow eyebrow--gap">The problem</div>
+    <div class="story-note story-note--lead"><p class="imagine">Angela used to <strong class="kw">build her own searches</strong>. She picked the fields, typed the values and chose “and” or “or” herself, so she always knew what had been searched. With AskSirion, she <strong class="kw">just asks</strong>. The system now <strong class="kw">does the translating, out of sight</strong>: it decides which fields “Northwind” could mean, expands “COLA” into related phrases, and joins it all together. When the answer says 116 contracts, she has <strong class="kw">no way to know whether 116 is right</strong>.</p></div>
+    <div class="exq" id="exQ">
+      <div class="exq__c"><span class="exq__k">Before: she built the search</span>
+        <div class="exq__row"><span>Counterparty</span><em>contains</em><span>Northwind</span></div>
+        <div class="exq__row"><span>Status</span><em>is</em><span>Active</span></div>
+        <div class="exq__row"><span>Clause</span><em>contains</em><span>COLA</span></div>
+        <p>Every field, value and operator was her choice.</p></div>
+      <div class="exq__c exq__c--now"><span class="exq__k">Now: she asks</span>
+        <div class="exq__say">List all active contracts with Northwind with COLA clause</div>
+        <button class="exq__btn" id="exQBtn" aria-expanded="false">Show what the system decided</button>
+        <ul class="exq__did" id="exQDid" hidden><li><b>Northwind</b> searched in 5 fields, not 1</li><li><b>COLA</b> expanded to related phrases</li><li>Joined with <b>OR</b> inside, <b>AND</b> between</li></ul></div>
+    </div>
+    <p class="gd__foot">The more natural the question, the more the system decides for the person, and the more it owes them an explanation.</p>
+
+    <p class="dgoal dgoal--gap">People should be able to see what AskSirion understood and how it reached its answer, whenever they need to, without it getting in the way of the answer.</p>
+
+    <div class="eyebrow eyebrow--gap">My role</div>
+    <h4 class="story__title story__title--c">My role was to make the system’s thinking visible, at the depth each person needs.</h4>
+    <p class="imagine">Each time AskSirion became more capable, people needed to see something new. I designed that visibility three times.</p>
+    <div class="steps3">
+      <button class="steps3__s" data-goto="ex1"><span class="steps3__n">01</span><b>Show what it understood</b><span>The search it actually ran: fields, values and logic.</span></button>
+      <button class="steps3__s" data-goto="ex2"><span class="steps3__n">02</span><b>Show how it worked</b><span>A fixed pipeline, told as a few plain steps.</span></button>
+      <button class="steps3__s" data-goto="ex3"><span class="steps3__n">03</span><b>Show a team at work</b><span>A calm trace of agents, and what needs a person.</span></button>
+    </div>
+
+    <!-- step 1 -->
+    <div class="eyebrow eyebrow--sub eyebrow--step" id="ex1">Step 1 of 3 · Show what it understood</div>
+    <h4 class="story__title story__title--c">I put the search back in front of the person.</h4>
+    <p class="imagine">The first question was trust in the interpretation: did the system read my question correctly, and is the answer based on that reading?</p>
+    <ol class="mv">
+      <li><b>I showed the filters and values the system used,</b> so people could check the reading before trusting the answer.</li>
+      <li><b>I explored where that explanation should live,</b> tuning three dials: placement, density and control.</li>
+      <li><b>When questions grew to “and/or” logic, I reused the filter builder people already knew</b> to show it, instead of inventing a new diagram.</li>
+    </ol>
+    <div class="exo">
+      <div class="exo__c"><div class="exo__ui wf"><div class="wf__u">northwind COLA</div><div class="exo__blk">reasoning… <span>[Counterparty] [Party]</span><span>[Refine]</span></div><p class="wf__t">116 contracts…</p></div><b>Reasoning you can edit</b><p>Above the answer, with fields to deselect.</p><span class="exo__v">Ruled out: control moved to the conversation</span></div>
+      <div class="exo__c"><div class="exo__ui wf"><div class="wf__u">northwind COLA</div><div class="exo__chips"><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="wf__t">116 contracts…</p></div><b>Every field as a chip</b><p>Complete, but it competes with the answer.</p><span class="exo__v">Too dense</span></div>
+      <div class="exo__c"><div class="exo__ui wf"><div class="wf__u">northwind COLA</div><div class="exo__cards"><i>Party +2</i><i>Type +2</i><i>Date +1</i></div><p class="wf__t">116 contracts…</p></div><b>One card per word she typed</b><p>Her words first, extra fields as “+2 more”.</p><span class="exo__v">A strong idea, carried forward</span></div>
+      <div class="exo__c exo__c--on"><div class="exo__ui wf"><div class="wf__u">northwind COLA</div><div class="exo__line">understand this response ›</div><p class="wf__t">116 contracts…</p></div><b>One quiet line, detail on demand</b><p>The answer leads. The explanation waits.</p><span class="exo__v">Shipped</span></div>
+    </div>
+    <p class="gd__foot">Four of the eight directions I explored. The answer had to stay primary, so the explanation moved from always visible to on demand.</p>
+    <p class="stepimp"><b>Why it mattered</b> Most people never need the explanation, so it stays out of the way. Those who do are one click from the exact search.</p>
+
+    <!-- step 2 -->
+    <div class="eyebrow eyebrow--sub eyebrow--step" id="ex2">Step 2 of 3 · Show how it worked</div>
+    <h4 class="story__title story__title--c">I turned a fixed pipeline into a readable story.</h4>
+    <p class="imagine">For a long time, every question went through the same steps behind the scenes: interpret the question, search and expand the fields, compile the result. The ask was to make that visible without making it technical.</p>
+    <ol class="mv">
+      <li><b>I condensed the pipeline into a few plain steps</b> people can open from the answer.</li>
+      <li><b>I templatised the explanation,</b> so every answer explains itself in the same order.</li>
+      <li><b>I wrote the wording for the hard cases:</b> exclusions that must not read as inclusions, and relative dates turned into explicit ranges.</li>
+    </ol>
+    <div class="ext">
+      <div class="ext__steps"><span class="ext__pill"><span class="tlx__orb"></span>3 Steps</span>
+        <ol><li>Understood the question</li><li>Searched and expanded the fields</li><li>Compiled the answer</li></ol></div>
+      <div class="ext__tpl">
+        <div><span>Where I looked</span><p>I used the Contracts module to answer your query.</p></div>
+        <div><span>What I understood</span><p>The key values are: Master Agreement, Northwind.</p></div>
+        <div><span>How I searched</span><p>Agreement Type: searched for Master Agreement, expanded to MSA and GRA. Contracting Party: searched for Northwind, and also in Supplier and Buying Group.</p></div>
+        <div><span>What I found</span><p>After applying these filters, I found 7 records out of 7,000 accessible to you.</p></div>
+      </div>
+    </div>
+    <div class="exw">
+      <div class="exw__q">“…excluding 60- and 90-day payment terms”</div>
+      <div class="exw__opt exw__opt--no"><span>✕</span>Payment terms: 60, 90<em>reads as an inclusion</em></div>
+      <div class="exw__opt exw__opt--yes"><span>✓</span>Any payment term excluding 60 and 90 days<em>cannot be misread</em></div>
+    </div>
+    <p class="gd__foot">The same four parts for every answer. The wording was tested on the cases most likely to mislead, such as exclusions.</p>
+    <p class="stepimp"><b>Why it mattered</b> Explanation stopped being written one answer at a time. Every answer explains itself the same way, so people learn where to look.</p>
+
+    <!-- step 3 -->
+    <div class="eyebrow eyebrow--sub eyebrow--step" id="ex3">Step 3 of 3 · Show a team at work</div>
+    <h4 class="story__title story__title--c">When the system became fluid, the explanation had to become a system too.</h4>
+    <p class="imagine">The new backend no longer follows fixed steps. It plans, branches, runs specialist agents in parallel, and sometimes fails or needs input. Working with AskSirion’s backend engineer, I designed a reasoning framework that can describe any run, from a one-line lookup to a multi-agent task.</p>
+    <ol class="mv">
+      <li><b>We started from what existed:</b> an audit of the reasoning views we already had, and five questions for the PM about how people would react to agents.</li>
+      <li><b>We defined one skeleton for every run:</b> three levels of depth, one status model, and exactly one live line at a time.</li>
+      <li><b>We set the rules that keep it trustworthy:</b> the collapsed line carries the trust, the trace is read-only, decisions live in the response, and nothing important happens on silence.</li>
+      <li><b>We tested it against a kit of real questions,</b> from a simple lookup to a parallel run with an error and a recovery.</li>
+    </ol>
+    <div class="exr" id="exRun">
+      <div class="exr__side"><span class="on" data-lv="1"><b>1</b>The run</span><span data-lv="2"><b>2</b>The work</span><span data-lv="3"><b>3</b>The forensics</span></div>
+      <div class="exr__ui">
+        <button class="exr__head" id="exRunHead" aria-expanded="true"><span class="exr__dot" data-st="pending" id="exRunDot"></span><span class="exr__title" id="exRunTitle">Reviewing liability provisions across 4 documents…</span><span class="exr__meta" id="exRunMeta">0 of 4 · 0 sources</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 8 4 4 4-4"/></svg></button>
+        <div class="exr__tasks" id="exRunTasks">
+          <div class="exr__t" data-end="done" data-src="2"><button class="exr__th"><span class="exr__dot" data-st="pending"></span><b>Extract parties and effective date</b><i>Clause Specialist</i><em>1s</em></button><p class="exr__sum">Matched both parties in the preamble and the signature block.</p><div class="exr__l3"><span class="exr__tool">Contract search · “parties; effective date” → 2 passages</span><span class="exr__ev">Master agreement.pdf</span><span class="exr__ev">Amendment 1.pdf</span></div></div>
+          <div class="exr__t" data-end="done" data-src="4"><button class="exr__th"><span class="exr__dot" data-st="pending"></span><b>Read the limitation-of-liability clause</b><i>Risk Analyser</i><em>6s</em></button><p class="exr__sum">Cap is 12 months of fees; gross negligence is carved out.</p><div class="exr__l3"><span class="exr__tool">Contract search · “limitation of liability; carve-outs” → 4 passages</span><span class="exr__ev">MSA §9.1</span></div></div>
+          <div class="exr__t" data-end="done" data-src="2"><button class="exr__th"><span class="exr__dot" data-st="pending"></span><b>Cross-check Amendment No. 1</b><i>Clause Specialist</i><em>3s</em></button><p class="exr__sum">The amendment leaves §9.1 unchanged.</p><div class="exr__l3"><span class="exr__tool">Document compare · MSA §9 against Amendment 1</span><span class="exr__ev">Amendment 1 §2</span></div></div>
+          <div class="exr__t" data-end="warning" data-src="0"><button class="exr__th"><span class="exr__dot" data-st="pending"></span><b>Check for a data processing addendum</b><i>Risk Analyser</i><em>2s</em></button><p class="exr__sum">None found in this contract family. Flagged for review.</p><div class="exr__l3"><span class="exr__tool">Contract search · “data processing addendum” → 0 passages</span></div></div>
+        </div>
+        <div class="exr__bar"><button class="exr__play" id="exRunPlay">Play the run</button><span id="exRunHint">Then click a task to open its forensics.</span></div>
+      </div>
+    </div>
+    <div class="exs">
+      <span><i class="exr__dot" data-st="pending"></i>Pending</span><span><i class="exr__dot" data-st="running"></i>Running</span><span><i class="exr__dot" data-st="done"></i>Done</span><span><i class="exr__dot" data-st="warning"></i>Warning</span><span><i class="exr__dot" data-st="error"></i>Error</span><span><i class="exr__dot" data-st="input"></i>Needs input</span><span><i class="exr__dot" data-st="skipped"></i>Skipped</span><span><i class="exr__dot" data-st="stopped"></i>Stopped</span>
+    </div>
+    <p class="gd__foot">One status model at every level. A warning is first-class, and a run always shows the worst state of its tasks.</p>
+    <div class="exd">
+      <div class="exd__c"><span class="exd__k">Low risk</span><b>Tag 12 unclassified clauses</b><p>Applies automatically, always reversible.</p><div class="exd__a"><i>Applied</i><u>Undo</u></div></div>
+      <div class="exd__c"><span class="exd__k">Medium risk</span><b>Update payment terms to Net 45</b><p>A clause edit. Review before applying.</p><div class="exd__a"><u>Dismiss</u><i class="go">Apply</i></div></div>
+      <div class="exd__c"><span class="exd__k">High risk</span><b>Rewrite the limitation-of-liability clause</b><p>Changes signed contract text. Needs confirmation.</p><div class="exd__a"><u>Dismiss</u><i class="go">Apply</i><i class="go go--2">Confirm</i></div></div>
+    </div>
+    <p class="gd__foot">Decisions live in the response, never inside the trace, with friction scaled to risk. Nothing consequential happens on silence.</p>
+    <p class="stepimp"><b>Why it mattered</b> One framework now describes any run, so design and engineering share the same model as the system keeps changing.</p>
+
+    <div class="eyebrow eyebrow--gap">Where it got hard</div>
+    <h4 class="story__title story__title--c">Each new capability broke the previous explanation.</h4>
+    <div class="tri tri--left">
+      <div><b>Control was taken away</b><span>Editing the search inside the explanation was ruled out. Refinement moved into the conversation, and the explanation became read-only.</span></div>
+      <div><b>Logic doesn’t fit in a sentence</b><span>“This or that, and also…” could not be explained in prose. The familiar filter builder became the explanation.</span></div>
+      <div><b>More isn’t always clearer</b><span>Too little reads as hiding, too much overwhelms. Every level is calibrated: enough to trust, the rest one click away.</span></div>
+    </div>
+
+    <div class="eyebrow eyebrow--gap">What I know now</div>
+    <h4 class="story__title story__title--c">Explanation has to grow with capability.</h4>
+    <div class="tri tri--left">
+      <div><b>Design the collapsed line hardest</b><span>It is all most people will ever read, so it has to carry the trust.</span></div>
+      <div><b>Keep the trace and the decision apart</b><span>One shows what happened. The other asks what you want.</span></div>
+      <div><b>Calibrate, don’t maximise</b><span>Transparency is a dial set by the stakes, not a switch.</span></div>
+    </div>
+
+    <div class="more"><button data-page="spine">What if contracts could talk?</button><button data-page="thread">Context-aware AI for contract repositories</button><button data-page="disambiguation">When a question has multiple right answers</button></div>
   </div>
 </section>
 
@@ -11280,6 +11532,51 @@ body{background:#fff}
     if (cite && card) { const on = v => { card.classList.toggle('on', v); cite.classList.toggle('on', v); }; cite.addEventListener('mouseenter', () => on(true)); cite.addEventListener('mouseleave', () => on(false)); cite.addEventListener('focus', () => on(true)); cite.addEventListener('blur', () => on(false)); cite.addEventListener('click', () => { on(false); openDoc(true); }); const back = document.getElementById('axDocBack'); if (back) { back.addEventListener('click', () => openDoc(false)); back.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDoc(false); } }); } }
     show('deal', true);
     new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { ob.disconnect(); played = true; if (cur === 'deal' && demo.tlPlay) demo.tlPlay(); } }), { threshold: .45 }).observe(demo);
+  })();
+
+  // explainability · hero: the answer leads; the explanation and the exact filters are one click away
+  (function () {
+    const root = document.getElementById('exHero'); if (!root) return;
+    const tip = document.getElementById('exTip'), why = document.getElementById('exWhy');
+    const T = { list: 'Try it: click “Understand this response”.', why: 'One entry per word she typed. Now open “See the exact filters”.', logic: 'The filter builder she already knows shows the full and/or logic.' };
+    function go(v) { root.querySelectorAll('[data-exv]').forEach(p => p.hidden = p.dataset.exv !== v); tip.textContent = T[v]; why.classList.toggle('on', v !== 'list'); }
+    why.addEventListener('click', () => go(root.querySelector('[data-exv="why"]').hidden ? 'why' : 'list'));
+    root.addEventListener('click', e => { const b = e.target.closest('[data-exgo]'); if (b) go(b.dataset.exgo); });
+    let played = false;
+    new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting && !played) { played = true; ob.disconnect(); if (!reduce) setTimeout(() => { if (root.querySelector('[data-exv="why"]').hidden && root.querySelector('[data-exv="logic"]').hidden) go('why'); }, 2200); } }), { threshold: .5 }).observe(root);
+  })();
+
+  // explainability · what the system decided, revealed
+  (function () {
+    const b = document.getElementById('exQBtn'), d = document.getElementById('exQDid'); if (!b || !d) return;
+    b.addEventListener('click', () => { const open = d.hidden; d.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide what the system decided' : 'Show what the system decided'; });
+  })();
+
+  // explainability · the trace at three altitudes: run, work, forensics
+  (function () {
+    const root = document.getElementById('exRun'); if (!root) return;
+    const $ = id => document.getElementById(id);
+    const head = $('exRunHead'), dot = $('exRunDot'), title = $('exRunTitle'), meta = $('exRunMeta'), list = $('exRunTasks'), play = $('exRunPlay'), hint = $('exRunHint');
+    const tasks = [...root.querySelectorAll('.exr__t')], side = [...root.querySelectorAll('.exr__side span')];
+    let run = 0, timers = [];
+    const wait = ms => new Promise(r => timers.push(setTimeout(r, reduce ? 0 : ms)));
+    const level = n => side.forEach(s => s.classList.toggle('on', +s.dataset.lv === n));
+    const st = (el, v) => el.querySelector('.exr__dot').dataset.st = v;
+    function reset() { run++; timers.forEach(clearTimeout); timers = []; tasks.forEach(t => { t.classList.remove('live', 'fin', 'open'); st(t, 'pending'); }); dot.dataset.st = 'pending'; title.textContent = 'Reviewing liability provisions across 4 documents…'; title.classList.remove('live'); meta.textContent = '0 of 4 · 0 sources'; list.hidden = false; head.setAttribute('aria-expanded', 'true'); level(1); }
+    async function go() {
+      reset(); const me = run; let src = 0; dot.dataset.st = 'running'; title.classList.add('live'); level(2); hint.textContent = 'Only the active step is live. Everything above it shows a count.';
+      for (let i = 0; i < tasks.length; i++) {
+        const t = tasks[i]; t.classList.add('live'); st(t, 'running'); await wait(1100); if (me !== run) return;
+        st(t, t.dataset.end); t.classList.remove('live'); t.classList.add('fin'); src += +t.dataset.src; meta.textContent = (i + 1) + ' of 4 · ' + src + ' sources';
+      }
+      title.classList.remove('live'); title.textContent = 'Reviewed liability provisions'; dot.dataset.st = 'warning'; meta.textContent = '4 of 4 · ' + src + ' sources · 1 flagged';
+      hint.textContent = 'Present tense became a receipt. The run shows its worst state: one warning. Click a task for the forensics.';
+      await wait(1600); if (me !== run) return; list.hidden = true; head.setAttribute('aria-expanded', 'false'); level(1);
+    }
+    play.addEventListener('click', go);
+    head.addEventListener('click', () => { const open = list.hidden; list.hidden = !open; head.setAttribute('aria-expanded', String(open)); level(open ? 2 : 1); });
+    tasks.forEach(t => t.querySelector('.exr__th').addEventListener('click', () => { if (!t.classList.contains('fin')) return; const o = t.classList.toggle('open'); level(o ? 3 : 2); }));
+    new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { ob.disconnect(); go(); } }), { threshold: .5 }).observe(root);
   })();
 
   // clock (Delhi)
