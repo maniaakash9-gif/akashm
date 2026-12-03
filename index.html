@@ -2344,6 +2344,34 @@ body.open .page.on { display: block; } body.open { overflow: hidden; }
   .handoff { grid-template-columns: 1fr; }
 }
 </style>
+<!--clarity:start-->
+<script>
+(function () {
+  var h = location.hostname;
+  if (location.protocol === 'file:' || /claude/i.test(h)) return;   // public site only
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "zn5d26rx6z");
+  window.__track = true;
+})();
+</script>
+<style>
+  .ckb { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 16px); z-index: 2147483000; display: flex; align-items: center; gap: 16px;
+    max-width: min(560px, calc(100vw - 32px)); padding: 12px 12px 12px 18px; border-radius: 14px; background: #fff; color: #1a1a1a;
+    border: 1px solid rgba(0,0,0,.1); box-shadow: 0 10px 30px rgba(0,0,0,.12); font: 400 13.5px/1.45 inherit; opacity: 0; transition: opacity .35s, transform .35s; }
+  .ckb.on { opacity: 1; transform: translate(-50%, 0); }
+  .ckb p { margin: 0; flex: 1; }
+  .ckb a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .ckb__b { display: flex; gap: 6px; flex: none; }
+  .ckb button { font: 500 13px/1 inherit; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(0,0,0,.14); background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
+  .ckb button[data-c="yes"] { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+  .ckb button:focus-visible { outline: 2px solid var(--teal, #0a8); outline-offset: 2px; }
+  @media (max-width: 520px) { .ckb { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; } .ckb__b { justify-content: flex-end; } }
+  @media (prefers-reduced-motion: reduce) { .ckb { transition: none; } }
+</style>
+<!--clarity:end-->
 </head>
 <body>
 <div class="aura" aria-hidden="true"></div>
@@ -2456,7 +2484,7 @@ body.open .page.on { display: block; } body.open { overflow: hidden; }
       <div><span>Local time</span><span id="clock2" style="color:var(--ink)">--:--</span></div>
       <div><span>Page</span><a class="lnk" href="#work">Work</a><a class="lnk" href="#about" data-page="about">About</a></div>
     </div>
-    <div class="fine"><span>Akash Mani · Delhi NCR</span><span>Set in Hanken Grotesk</span></div>
+    <div class="fine"><span>Akash Mani · Delhi NCR</span><!--clarity:start--><span>Visits measured with <a href="https://clarity.microsoft.com/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Microsoft Clarity</a></span><!--clarity:end--><span>Set in Hanken Grotesk</span></div>
   </div>
 </footer>
 
@@ -11681,5 +11709,58 @@ body{background:#fff}
   const h = location.hash.slice(1); if (pages[h]) open(h, document.querySelector('[data-page="' + h + '"]'));
 })();
 </script>
+<!--clarity:start-->
+<script>
+(function () {
+  if (!window.__track) return;
+  var C = function () { try { window.clarity.apply(null, arguments); } catch (e) {} };
+  var store = { get: function () { try { return localStorage.getItem('am_consent'); } catch (e) { return null; } },
+                set: function (v) { try { localStorage.setItem('am_consent', v); } catch (e) {} } };
+
+  // where the visitor came from: …/akashm/?ref=trackier
+  try { var ref = new URLSearchParams(location.search).get('ref');
+    if (ref) C('set', 'ref', ref.replace(/[^\w.-]/g, '').slice(0, 40)); } catch (e) {}
+
+  // a marker each time a page (case study / about) opens
+  var NAMES = { 'p-spine': 'main_case_study', 'p-thread': 'context_aware_ai', 'p-disambiguation': 'disambiguation',
+                'p-reasoning': 'explainability', 'p-memory': 'memory', 'p-about': 'about', 'p-action': 'agentic_wip' };
+  var seen = {};
+  document.querySelectorAll('section.page').forEach(function (pg) {
+    new MutationObserver(function () {
+      var on = pg.classList.contains('on');
+      if (on && !seen[pg.id]) { var n = NAMES[pg.id] || pg.id; C('event', 'open_' + n); C('set', 'opened', n); }
+      seen[pg.id] = on;
+    }).observe(pg, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  // resume, LinkedIn, email
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-resume], a[href*="linkedin.com"], #copyEmail, a[href^="mailto:"]');
+    if (!t) return;
+    C('event', t.hasAttribute('data-resume') ? 'resume_download' : /linkedin/.test(t.href || '') ? 'linkedin_click' : 'email_click');
+  }, true);
+
+  // consent: asked only where it is required (Europe); Clarity stays cookieless until answered
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var eu = /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Arctic\/|Asia\/(Nicosia|Famagusta))/.test(tz);
+  if (!eu) return;
+  var send = function (yes) { C('consentv2', { ad_Storage: 'denied', analytics_Storage: yes ? 'granted' : 'denied' }); };
+  var saved = store.get();
+  if (saved) { send(saved === 'yes'); return; }
+  var bar = document.createElement('div');
+  bar.className = 'ckb'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Visit analytics');
+  bar.innerHTML = '<p>I use Microsoft Clarity to see how this portfolio is read. Okay to count your visit? ' +
+    '<a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Privacy</a></p>' +
+    '<div class="ckb__b"><button type="button" data-c="no">No thanks</button><button type="button" data-c="yes">OK</button></div>';
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-c]'); if (!b) return;
+    var yes = b.dataset.c === 'yes'; store.set(yes ? 'yes' : 'no'); send(yes);
+    bar.classList.remove('on'); setTimeout(function () { bar.remove(); }, 400);
+  });
+  document.body.appendChild(bar);
+  setTimeout(function () { bar.classList.add('on'); }, 1200);
+})();
+</script>
+<!--clarity:end-->
 </body>
 </html>
